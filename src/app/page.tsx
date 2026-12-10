@@ -160,12 +160,12 @@ export default function HomePage() {
                   Réserver maintenant <ArrowRight className="w-5 h-5" />
                 </Link>
                 <a
-                  href="https://wa.me/2250700112233"
+                  href="https://wa.me/2250789131919"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition"
                 >
-                  WhatsApp <span className="hidden sm:inline">+225 07 00 11 22 33</span>
+                  WhatsApp <span className="hidden sm:inline">+225 07 89 13 19 19</span>
                 </a>
               </div>
             </div>

@@ -277,7 +277,7 @@ export default function BookingConfirmationPage() {
                     Imprimer le reçu
                   </button>
                   <a
-                    href={`https://wa.me/2250700112233?text=Bonjour Group Futur, je confirme ma réservation ${booking.bookingCode} pour le ${vehicle.brand} ${vehicle.model}.`}
+                    href={`https://wa.me/2250789131919?text=Bonjour Group Futur, je confirme ma réservation ${booking.bookingCode} pour le ${vehicle.brand} ${vehicle.model}.`}
                     target="_blank"
                     rel="noreferrer"
                     className="w-full flex items-center justify-center gap-2 p-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition font-medium"

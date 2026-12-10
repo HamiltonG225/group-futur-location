@@ -312,7 +312,7 @@ export default function VehicleDetailPage() {
                       Continuer la réservation
                     </button>
                     <a
-                      href={`https://wa.me/2250700112233?text=Bonjour Group Futur, je souhaite réserver le ${vehicle.brand} ${vehicle.model} (${vehicle.licensePlate}) pour ${days} jour(s).`}
+                      href={`https://wa.me/2250789131919?text=Bonjour Group Futur, je souhaite réserver le ${vehicle.brand} ${vehicle.model} (${vehicle.licensePlate}) pour ${days} jour(s).`}
                       target="_blank"
                       rel="noreferrer"
                       className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition"

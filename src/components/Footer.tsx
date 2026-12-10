@@ -66,11 +66,11 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-sky-400 flex-shrink-0" />
-                <a href="tel:+2250700112233" className="hover:text-sky-400 transition">+225 07 00 11 22 33</a>
+                <a href="tel:+2250789131919" className="hover:text-sky-400 transition">+225 07 89 13 19 19</a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-sky-400 flex-shrink-0" />
-                <a href="mailto:contact@groupfutur.ci" className="hover:text-sky-400 transition">contact@groupfutur.ci</a>
+                <a href="mailto:groupfuturci@gmail.com" className="hover:text-sky-400 transition">groupfuturci@gmail.com</a>
               </div>
             </address>
           </div>
