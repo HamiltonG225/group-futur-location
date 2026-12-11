@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { formatFCFA, formatDateFr } from '@/lib/formatters';
-import { Plus, Truck, Car, Users, Calendar, CheckCircle, XCircle, MoreHorizontal, Edit, Trash2, Search, Filter, Download, Eye, AlertTriangle, Loader2, ArrowLeft, ArrowRight, ChevronDown, Settings, Shield, CreditCard, MapPin, Phone, Mail, Package, DollarSign, Clock, BarChart2, TrendingUp, TrendingDown, Minus, Heart, X } from 'lucide-react';
+import { Plus, Truck, Car, Users, Calendar, CheckCircle, XCircle, MoreHorizontal, Edit, Trash2, Search, Filter, Download, Eye, AlertTriangle, Loader2, ArrowLeft, ArrowRight, ChevronDown, Settings, Shield, CreditCard, MapPin, Phone, Mail, Package, DollarSign, Clock, BarChart2, TrendingUp, TrendingDown, Minus, Heart, X, Image, Upload, Globe, X as XIcon } from 'lucide-react';
+import { validateImageFile, validateImageUrl, compressImageToBase64 } from '@/lib/image-compression';
 
 const CATEGORY_COLORS: Record<string, string> = {
   'SUV': 'bg-green-100 text-green-700',
@@ -107,6 +108,10 @@ export default function AdminPage() {
     seats: 5, dailyRate: 0, withDriverRate: 0,
     imageUrl: '', features: '', status: 'AVAILABLE', licensePlate: '',
   });
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageUploading, setImageUploading] = useState(false);
+  const [imageError, setImageError] = useState<string | null>(null);
+  const [imageSource, setImageSource] = useState<'file' | 'url'>('file'); // Track if image came from file or URL
 
   // Booking filters
   const [bookingFilter, setBookingFilter] = useState('all');
@@ -199,6 +204,57 @@ export default function AdminPage() {
     }
   };
 
+  // Image handling
+  const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const validation = validateImageFile(file);
+    if (!validation.valid) {
+      setImageError(validation.error || 'Fichier invalide');
+      return;
+    }
+
+    setImageError(null);
+    setImageUploading(true);
+    setImageSource('file');
+
+    try {
+      const base64 = await compressImageToBase64(file);
+      setImagePreview(base64);
+      setVehicleForm(prev => ({ ...prev, imageUrl: base64 }));
+    } catch (err) {
+      setImageError('Erreur lors de la compression de l\'image');
+      console.error(err);
+    } finally {
+      setImageUploading(false);
+    }
+  };
+
+  const handleImageUrlChange = (url: string) => {
+    const validation = validateImageUrl(url);
+    if (!validation.valid && url.trim() !== '') {
+      setImageError(validation.error || 'URL invalide');
+      return;
+    }
+    setImageError(null);
+    setImageSource('url');
+    if (url.trim()) {
+      setImagePreview(url);
+      setVehicleForm(prev => ({ ...prev, imageUrl: url }));
+    } else {
+      setImagePreview(null);
+      setVehicleForm(prev => ({ ...prev, imageUrl: '' }));
+    }
+  };
+
+  const removeImage = () => {
+    setImagePreview(null);
+    setVehicleForm(prev => ({ ...prev, imageUrl: '' }));
+    setImageError(null);
+    setImageSource('file');
+  };
+
   const resetVehicleForm = () => {
     setVehicleForm({
       name: '', brand: '', model: '', year: new Date().getFullYear(),
@@ -206,6 +262,9 @@ export default function AdminPage() {
       seats: 5, dailyRate: 0, withDriverRate: 0,
       imageUrl: '', features: '', status: 'AVAILABLE', licensePlate: '',
     });
+    setImagePreview(null);
+    setImageError(null);
+    setImageSource('file');
   };
 
   const openEditVehicle = (vehicle: any) => {
@@ -216,6 +275,9 @@ export default function AdminPage() {
       seats: vehicle.seats, dailyRate: vehicle.dailyRate, withDriverRate: vehicle.withDriverRate,
       imageUrl: vehicle.imageUrl, features: vehicle.features, status: vehicle.status, licensePlate: vehicle.licensePlate,
     });
+    setImagePreview(vehicle.imageUrl || null);
+    setImageSource(vehicle.imageUrl?.startsWith('data:') ? 'file' : 'url');
+    setImageError(null);
     setShowVehicleModal(true);
   };
 
@@ -584,8 +646,141 @@ export default function AdminPage() {
                     <input type="number" value={vehicleForm.withDriverRate} onChange={(e) => setVehicleForm({...vehicleForm, withDriverRate: parseInt(e.target.value)})} className="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-transparent" required />
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-sm font-medium text-slate-700 mb-1">URL Image *</label>
-                    <input type="url" value={vehicleForm.imageUrl} onChange={(e) => setVehicleForm({...vehicleForm, imageUrl: e.target.value})} className="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-transparent" placeholder="https://images.unsplash.com/..." required />
+                    <label className="block text-sm font-medium text-slate-700 mb-1">Image du véhicule *</label>
+
+                    {/* Mode Toggle */}
+                    <div className="flex gap-2 mb-3">
+                      <button
+                        type="button"
+                        onClick={() => { setImageSource('file'); setImageError(null); }}
+                        className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
+                          imageSource === 'file'
+                            ? 'bg-sky-600 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        <Upload className="w-4 h-4 inline mr-1" /> Fichier
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setImageSource('url'); setImageError(null); }}
+                        className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
+                          imageSource === 'url'
+                            ? 'bg-sky-600 text-white'
+                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }`}
+                      >
+                        <Globe className="w-4 h-4 inline mr-1" /> URL
+                      </button>
+                    </div>
+
+                    {/* File Upload Mode */}
+                    {imageSource === 'file' && (
+                      <div className="space-y-3">
+                        <div
+                          className={`border-2 border-dashed rounded-xl p-6 text-center transition ${
+                            imagePreview && imageSource === 'file' && vehicleForm.imageUrl?.startsWith('data:')
+                              ? 'border-sky-300 bg-sky-50'
+                              : 'border-slate-200 hover:border-sky-300'
+                          }`}
+                        >
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleImageFileChange}
+                            disabled={imageUploading}
+                            className="hidden"
+                            id="vehicle-image-upload"
+                          />
+                          {imagePreview && vehicleForm.imageUrl?.startsWith('data:') ? (
+                            <div className="relative inline-block">
+                              <img
+                                src={imagePreview}
+                                alt="Aperçu"
+                                className="max-w-full max-h-48 rounded-lg border border-slate-200"
+                              />
+                              <button
+                                type="button"
+                                onClick={removeImage}
+                                className="absolute -top-2 -right-2 bg-rose-600 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-rose-700 transition shadow"
+                              >
+                                <XIcon className="w-3 h-3" />
+                              </button>
+                            </div>
+                          ) : (
+                            <>
+                              <Upload className="w-10 h-10 text-slate-300 mx-auto mb-3" />
+                              <p className="text-slate-600 mb-1">Cliquez ou glissez une image ici</p>
+                              <p className="text-xs text-slate-400">Max 800px largeur, JPEG qualité 0.8 (compression auto)</p>
+                              <button
+                                type="button"
+                                onClick={() => document.getElementById('vehicle-image-upload')?.click()}
+                                disabled={imageUploading}
+                                className="mt-3 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-sm font-medium transition disabled:opacity-50"
+                              >
+                                {imageUploading ? (
+                                  <>
+                                    <Loader2 className="w-4 h-4 animate-spin inline mr-1" /> Compression...
+                                  </>
+                                ) : (
+                                  'Choisir un fichier'
+                                )}
+                              </button>
+                            </>
+                          )}
+                        </div>
+                        {imageError && (
+                          <p className="text-sm text-rose-600 flex items-center gap-1">
+                            <AlertTriangle className="w-4 h-4" /> {imageError}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {/* URL Mode */}
+                    {imageSource === 'url' && (
+                      <div className="space-y-3">
+                        <div className="relative">
+                          <input
+                            type="url"
+                            value={vehicleForm.imageUrl}
+                            onChange={(e) => handleImageUrlChange(e.target.value)}
+                            className={`w-full p-3 border rounded-xl focus:ring-2 focus:ring-sky-500 focus:border-transparent ${
+                              imageError ? 'border-rose-300' : 'border-slate-200'
+                            }`}
+                            placeholder="https://images.unsplash.com/..."
+                            disabled={imageUploading}
+                          />
+                          {imageUploading && (
+                            <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                              <Loader2 className="w-5 h-5 text-sky-600 animate-spin" />
+                            </div>
+                          )}
+                        </div>
+                        {imagePreview && vehicleForm.imageUrl?.startsWith('http') && (
+                          <div className="relative inline-block">
+                            <img
+                              src={imagePreview}
+                              alt="Aperçu"
+                              className="max-w-full max-h-48 rounded-lg border border-slate-200"
+                            />
+                            <button
+                              type="button"
+                              onClick={removeImage}
+                              className="absolute -top-2 -right-2 bg-rose-600 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-rose-700 transition shadow"
+                            >
+                              <XIcon className="w-3 h-3" />
+                            </button>
+                          </div>
+                        )}
+                        {imageError && (
+                          <p className="text-sm text-rose-600 flex items-center gap-1">
+                            <AlertTriangle className="w-4 h-4" /> {imageError}
+                          </p>
+                        )}
+                        <p className="text-xs text-slate-400">L'URL doit être accessible publiquement (HTTPS recommandé)</p>
+                      </div>
+                    )}
                   </div>
                   <div className="col-span-2">
                     <label className="block text-sm font-medium text-slate-700 mb-1">Équipements (séparés par des virgules)</label>
