@@ -26,9 +26,9 @@ export default function Navbar() {
             >
               <Search className="w-3.5 h-3.5 text-sky-400" /> Suivre ma réservation
             </button>
-            <Link href="/admin/login" className="flex items-center gap-1 hover:text-sky-400 transition text-slate-400 hover:text-white">
+            {/* <Link href="/admin/login" className="flex items-center gap-1 hover:text-sky-400 transition text-slate-400 hover:text-white">
               <KeyRound className="w-3.5 h-3.5" /> Espace Admin
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>
@@ -96,9 +96,9 @@ export default function Navbar() {
               <Link href="/vehicles" className="w-full text-center bg-sky-600 text-white py-3 rounded-xl font-bold">
                 Réserver maintenant
               </Link>
-              <Link href="/admin/login" className="w-full text-center bg-slate-100 text-slate-700 py-2.5 rounded-xl font-medium text-sm">
+              {/* <Link href="/admin/login" className="w-full text-center bg-slate-100 text-slate-700 py-2.5 rounded-xl font-medium text-sm">
                 Accès Administrateur
-              </Link>
+              </Link> */}
             </div>
           </div>
         )}
