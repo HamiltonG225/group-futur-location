@@ -36,8 +36,8 @@ export default function Footer() {
             <nav className="space-y-3 text-sm">
               <Link href="/" className="block text-slate-400 hover:text-sky-300 transition">Accueil</Link>
               <Link href="/vehicles" className="block text-slate-400 hover:text-sky-300 transition">Nos Véhicules</Link>
-              <a href="#services" className="block text-slate-400 hover:text-sky-300 transition">Services & Conditions</a>
-              <a href="#contact" className="block text-slate-400 hover:text-sky-300 transition">Contact & Agences</a>
+              <Link href="/services" className="block text-slate-400 hover:text-sky-300 transition">Services & Conditions</Link>
+              <Link href="/contact" className="block text-slate-400 hover:text-sky-300 transition">Contact & Agences</Link>
             </nav>
           </div>
 

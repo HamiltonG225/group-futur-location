@@ -55,8 +55,8 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center space-x-8 font-medium text-slate-700">
             <Link href="/" className="hover:text-sky-600 transition">Accueil</Link>
             <Link href="/vehicles" className="hover:text-sky-600 transition">Nos Véhicules</Link>
-            <a href="#services" className="hover:text-sky-600 transition">Services & Conditions</a>
-            <a href="#contact" className="hover:text-sky-600 transition">Contact</a>
+            <Link href="/services" className="hover:text-sky-600 transition">Services & Conditions</Link>
+            <Link href="/contact" className="hover:text-sky-600 transition">Contact</Link>
           </nav>
 
           {/* Action CTA */}
@@ -91,6 +91,8 @@ export default function Navbar() {
           <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3">
             <Link href="/" className="block py-2 font-medium text-slate-800" onClick={() => setMobileMenuOpen(false)}>Accueil</Link>
             <Link href="/vehicles" className="block py-2 font-medium text-slate-800" onClick={() => setMobileMenuOpen(false)}>Nos Véhicules</Link>
+            <Link href="/services" className="block py-2 font-medium text-slate-800" onClick={() => setMobileMenuOpen(false)}>Services & Conditions</Link>
+            <Link href="/contact" className="block py-2 font-medium text-slate-800" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
             <button onClick={() => { setShowTrackModal(true); setMobileMenuOpen(false); }} className="block w-full text-left py-2 font-medium text-slate-800">Suivre ma réservation</button>
             <div className="pt-2 flex flex-col gap-2">
               <Link href="/vehicles" className="w-full text-center bg-sky-600 text-white py-3 rounded-xl font-bold">
