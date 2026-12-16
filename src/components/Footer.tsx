@@ -81,6 +81,17 @@ export default function Footer() {
           <p className="text-slate-500 text-sm">
             &copy; {currentYear} Group Futur. Tous droits réservés.
           </p>
+          <p className="text-slate-500 text-sm mt-1 md:mt-0">
+            Conçu par{' '}
+            <a
+              href="https://wa.me/2250708285402"
+              className="text-sky-400 hover:text-sky-300 underline decoration-sky-400/50 transition"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Lakpa Lionel — Consultant IT
+            </a>
+          </p>
           <div className="flex items-center gap-6 text-xs text-slate-500">
             <a href="#" className="hover:text-sky-400 transition">Mentions Légales</a>
             <span>·</span>
